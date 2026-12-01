@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-navy: #092d45;
+  --color-royal: #4379b8;
+  --color-sky: #0284C7;
+  --color-gold: #F59E0B;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: var(--font-silkscreen), var(--font-space-mono), monospace;
+  --font-arcade: var(--font-press-start), var(--font-silkscreen), monospace;
+}
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --text-primary: #092d45;
+  --text-secondary: #475569;
+  --border-brutal: #092d45;
+  --shadow-brutal: #092d45;
+  --dot-color: #cbd5e1;
+  --grid-line: rgba(9, 45, 69, 0.08);
+}
+
+html.dark {
+  --bg-canvas: #06121E;
+  --bg-card: #0D2238;
+  --bg-subtle: #091A2B;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --border-brutal: #38BDF8;
+  --shadow-brutal: #0284C7;
+  --dot-color: #163352;
+  --grid-line: rgba(56, 189, 248, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Neo-Brutalist Hard Shadows & Borders (Theme-aware) */
+.brutal-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-brutal);
+  box-shadow: 4px 4px 0px var(--shadow-brutal);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.brutal-card-sm {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-brutal);
+  box-shadow: 2px 2px 0px var(--shadow-brutal);
+}
+
+.brutal-card-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0px var(--shadow-brutal);
+}
+
+.brutal-btn {
+  border: 2px solid var(--border-brutal);
+  box-shadow: 3px 3px 0px var(--shadow-brutal);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px var(--shadow-brutal);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-brutal);
+}
+
+/* Wireframe / Empty Slot Card */
+.brutal-wireframe {
+  background-color: var(--bg-card);
+  border: 2px dashed var(--border-brutal);
+  box-shadow: 4px 4px 0px var(--shadow-brutal);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.brutal-wireframe:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #F59E0B;
+  border-color: #F59E0B;
+}
+
+/* Pixel Grid inside Terminal / Preview Boxes */
+.pixel-grid-bg {
+  background-color: var(--bg-subtle);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle Retro Scanlines */
+.retro-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(9, 45, 69, 0.05) 0px,
+    rgba(9, 45, 69, 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+html.dark .retro-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(56, 189, 248, 0.06) 0px,
+    rgba(56, 189, 248, 0.06) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Marquee Animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Floating Animation for Badges */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 3.4s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+  border-left: 2px solid var(--border-brutal);
+}
+::-webkit-scrollbar-thumb {
+  background: #4379b8;
+  border: 2px solid var(--border-brutal);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0284C7;
+}
